@@ -25,7 +25,7 @@ npm run check
 
 | Change                                                          | File                       |
 | --------------------------------------------------------------- | -------------------------- |
-| Phone, address, hours, domain and image paths                   | `src/data/site.json`       |
+| Phone, email, address, hours, domain and image paths            | `src/data/site.json`       |
 | Prices, services, inclusions and the shared extras introduction | `src/data/services.json`   |
 | Page copy or sections                                           | `src/pages/`               |
 | Shared header and footer                                        | `src/layout.html`          |
@@ -67,7 +67,11 @@ Sudbury Courtyard is in Derbyshire; the earlier preview's Staffordshire/Vernon A
 
 ## Enquiries
 
-The Contact page uses Netlify Forms with native validation, a spam honeypot and a thank-you page. Form processing was enabled on the existing Netlify project during preview preparation. After the deploy, confirm `contact` appears in Netlify Forms and configure the desired notification recipient there. Receipt and email notification delivery still require an end-to-end test with an authorised real enquiry.
+The Contact page uses Netlify Forms with native validation, a spam honeypot and a thank-you page. The `contact` form is registered on the existing Netlify project. Email notifications are configured for `info@grooming-stable.co.uk`, and that recipient has been confirmed through Netlify's confirmation email. The custom notification subject is `New enquiry - The Grooming Stable`; replying to a notification uses the visitor's submitted email address.
+
+On 3 December 2026, one clearly labelled website functionality test was submitted through the hosted preview. The browser reached the thank-you page, the submitted fields were verified in Netlify, and the owner confirmed that the email notification arrived in the business inbox. The test did not request an appointment.
+
+Public email links and structured business data use the `email` field in `site.json`. The notification destination is a separate Netlify setting under Forms > Submission notifications: update and confirm it there too if the business email changes. No notification credentials are stored in the repository.
 
 Booking links start an enquiry. Violette personally confirms the appointment; no live calendar, payments or automatic appointment confirmation is implied. Local previews block submission and explicitly state that no message was sent. No email API key is required. [Netlify Forms setup](https://docs.netlify.com/manage/forms/setup/).
 

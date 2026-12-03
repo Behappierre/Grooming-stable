@@ -21,6 +21,7 @@ export function seoHead(site, page, preview) {
     name: site.name,
     url: site.url,
     telephone: site.phone.replace(/^0/, "+44"),
+    email: site.email,
     description:
       "Personal dog grooming at Sudbury Courtyard, near Ashbourne, Derbyshire. Full grooms, bath and tidy, bath and brush, and puppy introductions.",
     address: { "@type": "PostalAddress", ...site.structuredAddress },
