@@ -1,0 +1,119 @@
+<section class="page-heading tartan-bottom">
+  <div class="container">
+    <p class="eyebrow">Staffordshire, Midlands</p>
+    <h1>Get in Touch</h1>
+    <p>
+      Have a question about our services or want to discuss your dog's grooming
+      needs? Send us a message and we'll get back to you as soon as possible.
+    </p>
+  </div>
+</section>
+<section class="section container contact-grid">
+  <div class="contact-details">
+    <h2>How to reach us</h2>
+    <div class="contact-item">
+      <span class="icon-tile">{{icon.pin}}</span>
+      <div>
+        <h3>Location</h3>
+        <p>{{site.shortAddress}}</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="icon-tile">{{icon.clock}}</span>
+      <div>
+        <h3>Opening hours</h3>
+        <p>{{site.openingHours}}</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="icon-tile">{{icon.chat}}</span>
+      <div>
+        <h3>Response time</h3>
+        <p>{{site.responseTime}}</p>
+      </div>
+    </div>
+    <p class="contact-note">
+      Pricing varies depending on your dog's coat type, size, temperament, and
+      condition. We'll discuss everything when we get back to you.
+    </p>
+  </div>
+  <div>
+    <h2>Send us a message</h2>
+    <form
+      name="contact"
+      method="POST"
+      action="/thank-you/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="honeypot" aria-hidden="true">
+        <label
+          >Leave this empty
+          <input name="bot-field" tabindex="-1" autocomplete="off"
+        /></label>
+      </p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Your name <span class="required">*</span></label
+          ><input
+            id="name"
+            name="name"
+            autocomplete="name"
+            placeholder="Your name"
+            maxlength="150"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="email"
+            >Email address <span class="required">*</span></label
+          ><input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="your@email.com"
+            maxlength="254"
+            required
+          />
+        </div>
+        <div class="field field-full">
+          <label for="phone"
+            >Phone number <span class="optional">(optional)</span></label
+          ><input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="07700 000000"
+            maxlength="40"
+          />
+        </div>
+        <div class="field field-full">
+          <label for="service">What service are you interested in?</label
+          ><select id="service" name="service">
+            <option value="">Select a service…</option>
+            {{serviceOptions}}
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="message"
+            >Your message (including preferred date and time)
+            <span class="required">*</span></label
+          ><textarea
+            id="message"
+            name="message"
+            rows="6"
+            maxlength="5000"
+            placeholder="Tell us about your dog — breed, coat type, any special requirements, and what you're looking for…"
+            required
+          ></textarea>
+        </div>
+      </div>
+      <p class="form-status" role="status" tabindex="-1" hidden></p>
+      <button class="button" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>

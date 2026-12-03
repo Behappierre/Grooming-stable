@@ -1,0 +1,16 @@
+{
+  "name": "The Grooming Stable",
+  "phone": "07412726720",
+  "address": "Old Ambulance Building, 4 Sudbury Courtyard, Main Road, Sudbury, Ashbourne, DE6 5EB",
+  "shortAddress": "Old Ambulance Building, 4 Sudbury Courtyard, DE6 5EB",
+  "openingHours": "Tuesday – Saturday, 9am – 5pm (appointment only)",
+  "responseTime": "We aim to reply within 24 hours",
+  "footerLocation": "The Vernon Arms, Sudbury, Staffordshire",
+  "images": {
+    "logo": "/assets/emblem.webp",
+    "hero": "",
+    "salon": "",
+    "booking": "",
+    "founder": ""
+  }
+}

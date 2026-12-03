@@ -1,0 +1,62 @@
+{
+  "grooms": [
+    {
+      "name": "Full Groom",
+      "price": 45,
+      "description": "Our most comprehensive service — a complete head-to-tail groom for dogs who deserve the full treatment.",
+      "includes": [
+        "Bath with natural shampoo & conditioner",
+        "Blow dry & brush out",
+        "Full scissor or clipper groom",
+        "Nail clip & file",
+        "Ear clean",
+        "Finishing spritz"
+      ]
+    },
+    {
+      "name": "Bath and Brush",
+      "price": 35,
+      "description": "A quick freshen up to maintain coat health and keep pesky knots away.",
+      "includes": [
+        "Full bath and blow-dry using a range of natural products",
+        "Brush out to remove loose hair and tangles",
+        "Nail trim if required",
+        "Ear clean"
+      ]
+    },
+    {
+      "name": "Bath & Tidy",
+      "price": 40,
+      "description": "A thorough cleanse and professional dry, tidying up areas that need a bit of shaping.",
+      "includes": [
+        "Bath with natural shampoo & conditioner and blow-dry",
+        "Full brush out",
+        "A tidy around the edges",
+        "Ear clean / nail clip",
+        "Finishing spritz"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "name": "Hand Stripping",
+      "icon": "scissors",
+      "description": "A traditional technique for wire-coated breeds, removing dead coat by hand to maintain texture and colour."
+    },
+    {
+      "name": "De-Matting",
+      "icon": "comb",
+      "description": "Careful, patient removal of matted coat — always carried out with your dog's comfort as the priority."
+    },
+    {
+      "name": "Teeth Cleaning",
+      "icon": "sparkle",
+      "description": "A gentle clean to freshen breath and support your dog's dental health."
+    },
+    {
+      "name": "Puppy Introduction",
+      "icon": "heart",
+      "description": "A calm, positive first grooming experience for puppies — building confidence and trust from the very start."
+    }
+  ]
+}

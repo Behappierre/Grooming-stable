@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="icon" href="{{site.images.logo}}" type="image/webp" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="/assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header tartan-top">
+      <div class="header-inner container">
+        <a class="brand" href="/" aria-label="{{site.name}} home"
+          ><img src="{{site.images.logo}}" width="48" height="48" alt="" /><span
+            >{{site.name}}</span
+          ></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          hidden
+        >
+          <span class="menu-icon" aria-hidden="true"></span
+          ><span class="menu-label">Menu</span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          {{navigation}}
+          <a class="button button-small nav-cta" href="/contact/">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">{{content}}</main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="{{site.name}} home"
+            ><img
+              src="{{site.images.logo}}"
+              width="48"
+              height="48"
+              alt=""
+              loading="lazy"
+            /><span>{{site.name}}</span></a
+          >
+          <p>
+            Luxury dog grooming in the heart of Staffordshire. Every dog
+            deserves to feel their very best.
+          </p>
+        </div>
+        <div>
+          <h2>Quick Links</h2>
+          <nav aria-label="Footer links">
+            <a href="/">Home</a><a href="/services/">Services &amp; Pricing</a
+            ><a href="/contact/">Contact Us</a><a href="/about/">About Us</a
+            ><a href="/contact/">Contact</a>
+          </nav>
+        </div>
+        <div class="footer-contact">
+          <h2>Find Us</h2>
+          <p>{{icon.pin}}<span>{{site.address}}</span></p>
+          <p>{{icon.phone}}<a href="tel:{{site.phone}}">{{site.phone}}</a></p>
+          <p>{{icon.mail}}<a href="/contact/">Send an enquiry</a></p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© {{year}} {{site.name}}. All rights reserved.</p>
+        <p>{{site.footerLocation}}</p>
+      </div>
+    </footer>
+  </body>
+</html>

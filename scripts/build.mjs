@@ -1,0 +1,159 @@
+import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const dist = path.join(root, "dist");
+const read = (relative) => readFile(path.join(root, relative), "utf8");
+const site = JSON.parse(await read("src/data/site.json"));
+const services = JSON.parse(await read("src/data/services.json"));
+const layout = await read("src/layout.html");
+const escape = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+
+// Small inline icons keep the site free of icon libraries and external requests.
+const paths = {
+  check: '<path d="m5 12 4 4L19 6"/>',
+  heart:
+    '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+  sparkle:
+    '<path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z"/>',
+  scissors:
+    '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.1 8.1 12 12M8.1 15.9 20 4"/>',
+  comb: '<path d="M4 6h16v5H4zM5 11v7m3-7v7m4-7v7m4-7v7m3-7v7"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  phone: '<path d="m6 3 4 4-2 3a15 15 0 0 0 6 6l3-2 4 4-2 3C10 21 3 14 3 5Z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chat: '<path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.9-5A9 9 0 1 1 21 11Z"/>',
+};
+const icons = Object.fromEntries(
+  Object.entries(paths).map(([name, value]) => [
+    name,
+    `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${value}</svg>`,
+  ]),
+);
+const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><p class="price">FROM £${escape(groom.price)}</p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul></article>`).join("")}</div>`;
+const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p><p class="extra-fee">Available at an additional fee</p></article>`).join("")}</div>`;
+const imageAlts = {
+  salon: "The Grooming Stable salon",
+  booking: "A dog at The Grooming Stable",
+  founder: "Violette, Lead Groomer and Founder",
+};
+const images = Object.fromEntries(
+  Object.entries(imageAlts).map(([key, alt]) => [
+    key,
+    site.images[key]
+      ? `<img class="content-photo" src="${escape(site.images[key])}" alt="${escape(alt)}" width="600" height="500" loading="lazy">`
+      : '<div class="photo-placeholder">Your photo here</div>',
+  ]),
+);
+
+const pages = [
+  {
+    key: "home",
+    route: "",
+    title: `${site.name} — Luxury Dog Grooming in Staffordshire`,
+    description:
+      "Luxury dog grooming in Sudbury, Staffordshire. Full grooms, bath and brush, and bath and tidy, tailored to your dog's needs.",
+  },
+  {
+    key: "services",
+    route: "services",
+    title: `Services & Pricing — ${site.name}`,
+    description:
+      "Explore our grooming services: Full Groom from £45, Bath and Brush from £35, Bath & Tidy from £40, plus specialist extras.",
+  },
+  {
+    key: "about",
+    route: "about",
+    title: `About Us — ${site.name}`,
+    description:
+      "Meet Violette, Lead Groomer and Founder of The Grooming Stable, and discover our calm, caring approach.",
+  },
+  {
+    key: "contact",
+    route: "contact",
+    title: `Contact Us — ${site.name}`,
+    description:
+      "Enquire about an appointment at The Grooming Stable in Sudbury Courtyard. Tuesday–Saturday, by appointment only.",
+  },
+  {
+    key: "thank-you",
+    route: "thank-you",
+    title: `Thank You — ${site.name}`,
+    description: "Thank you for your enquiry to The Grooming Stable.",
+  },
+  {
+    key: "404",
+    route: "404",
+    title: `Page Not Found — ${site.name}`,
+    description: "Find your way back to The Grooming Stable.",
+  },
+];
+
+function resolve(token, values) {
+  const value = token.split(".").reduce((object, key) => object?.[key], values);
+  if (value === undefined) throw new Error(`Unknown template token: ${token}`);
+  return value;
+}
+function render(template, values) {
+  return template.replace(/\{\{([\w.]+)\}\}/g, (_, token) =>
+    resolve(token, values),
+  );
+}
+
+// Only the generated directory is removed; the editable sources stay untouched.
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+await cp(path.join(root, "public"), dist, { recursive: true });
+for (const page of pages) {
+  const navigation = [
+    ["Home", "/", "home"],
+    ["Services", "/services/", "services"],
+    ["Book", "/contact/", "book"],
+    ["About", "/about/", "about"],
+    ["Contact", "/contact/", "contact"],
+  ]
+    .map(
+      ([label, href, key]) =>
+        `<a href="${href}"${key === page.key ? ' aria-current="page"' : ""}>${label}</a>`,
+    )
+    .join("\n        ");
+  const escapedSite = JSON.parse(
+    JSON.stringify(site, (_, value) =>
+      typeof value === "string" ? escape(value) : value,
+    ),
+  );
+  const values = {
+    site: escapedSite,
+    title: escape(page.title),
+    description: escape(page.description),
+    navigation,
+    year: new Date().getFullYear(),
+    groomCards,
+    extraCards,
+    image: images,
+    icon: icons,
+    serviceOptions: [...services.grooms, ...services.extras]
+      .map((service) => `<option>${escape(service.name)}</option>`)
+      .join(""),
+    heroStyle: site.images.hero
+      ? ` style="background-image:linear-gradient(110deg,#292f28aa,#33392b66),url('${escape(site.images.hero)}')"`
+      : "",
+  };
+  values.content = render(await read(`src/pages/${page.key}.html`), values);
+  const output =
+    page.key === "404"
+      ? path.join(dist, "404.html")
+      : path.join(dist, page.route, "index.html");
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, render(layout, values));
+}
+console.log(`Built ${pages.length} pages in dist/.`);
