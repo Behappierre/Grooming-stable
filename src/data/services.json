@@ -1,6 +1,8 @@
 {
   "grooms": [
     {
+      "id": "full",
+      "icon": "scissors",
       "name": "Full Groom",
       "price": 45,
       "description": "Our most comprehensive service — a complete head-to-tail groom for dogs who deserve the full treatment.",
@@ -14,17 +16,8 @@
       ]
     },
     {
-      "name": "Bath and Brush",
-      "price": 35,
-      "description": "A quick freshen up to maintain coat health and keep pesky knots away.",
-      "includes": [
-        "Full bath and blow-dry using a range of natural products",
-        "Brush out to remove loose hair and tangles",
-        "Nail trim if required",
-        "Ear clean"
-      ]
-    },
-    {
+      "id": "tidy",
+      "icon": "sparkle",
       "name": "Bath & Tidy",
       "price": 40,
       "description": "A thorough cleanse and professional dry, tidying up areas that need a bit of shaping.",
@@ -35,8 +28,22 @@
         "Ear clean / nail clip",
         "Finishing spritz"
       ]
+    },
+    {
+      "id": "brush",
+      "icon": "comb",
+      "name": "Bath and Brush",
+      "price": 35,
+      "description": "A quick freshen up to maintain coat health and keep pesky knots away.",
+      "includes": [
+        "Full bath and blow-dry using a range of natural products",
+        "Brush out to remove loose hair and tangles",
+        "Nail trim if required",
+        "Ear clean"
+      ]
     }
   ],
+  "extrasIntroduction": "Available to add to any appointment at an additional fee or have as a standalone appointment. Our specialist services address specific needs with expert care.",
   "extras": [
     {
       "name": "Hand Stripping",
@@ -49,14 +56,14 @@
       "description": "Careful, patient removal of matted coat — always carried out with your dog's comfort as the priority."
     },
     {
-      "name": "Teeth Cleaning",
+      "name": "EmmiPet Teeth Cleaning",
       "icon": "sparkle",
       "description": "A gentle clean to freshen breath and support your dog's dental health."
     },
     {
       "name": "Puppy Introduction",
       "icon": "heart",
-      "description": "A calm, positive first grooming experience for puppies — building confidence and trust from the very start."
+      "description": "A calm, positive first grooming experience for puppies from 12 weeks of age — building confidence and trust from the very start."
     }
   ]
 }

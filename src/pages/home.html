@@ -1,79 +1,140 @@
-<section class="hero hero-home tartan-bottom" {{heroStyle}}>
-  <div class="hero-inner container">
-    <p class="eyebrow">THE GROOMING STABLE</p>
-    <h1>
-      Where Every Dog<br class="desktop-break" />
-      Deserves the Royal<br class="desktop-break" />
-      Treatment
-    </h1>
-    <p class="hero-description">
-      Luxury dog grooming in Staffordshire, Midlands — tailored to your dog's
-      individual needs with warmth, care, and expertise.
-    </p>
-    <a class="button" href="/contact/">Book Your Appointment</a>
+<section class="hero-home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Dog grooming at Sudbury Courtyard</p>
+      <h1>Thoughtful grooming,<br />at your dog's pace.</h1>
+      <p class="hero-description">
+        A calm, caring approach to dog grooming in Sudbury, near Ashbourne.
+        Tailored to your dog's coat, comfort and individual needs.
+      </p>
+      <a class="button" href="/contact/">Enquire about an appointment</a>
+      <p class="hero-location">Sudbury Courtyard · Derbyshire</p>
+    </div>
+    <figure class="hero-art">
+      <div class="hero-photo-frame">
+        <img
+          src="{{site.images.hero}}"
+          width="1024"
+          height="1536"
+          fetchpriority="high"
+          alt="Illustrative portrait of a white-and-brown working Cocker Spaniel"
+        />
+      </div>
+      <figcaption>Grooming with comfort in mind.</figcaption>
+    </figure>
   </div>
 </section>
 <section class="section container" aria-labelledby="services-heading">
   <div class="section-intro">
     <p class="eyebrow">Our grooming services</p>
-    <h2 id="services-heading">
-      A service for every coat, every breed, every dog
-    </h2>
+    <h2 id="services-heading">Care tailored to your dog</h2>
     <p>
-      Whether your dog needs a full pamper or a quick tidy, we offer three
-      carefully considered grooming tiers — each delivered with the same gentle,
-      attentive care.
+      Whether your dog needs a full groom or a gentle freshen-up, we'll discuss
+      their needs with you and help you choose a suitable service.
     </p>
   </div>
   {{groomCards}}
   <p class="pricing-note">
-    Every dog is unique — pricing varies based on coat type, coat condition, dog
-    size, and temperament. We'll always discuss pricing with you before we
-    begin.
+    Every dog is different. Final prices depend on size, coat condition and
+    grooming needs. We'll discuss the price with you before we begin.
   </p>
 </section>
-<section class="section section-muted">
-  <div class="container split">
-    {{image.salon}}
-    <div class="split-copy">
-      <p class="eyebrow">Why choose us</p>
-      <h2>A calm, caring environment your dog will love</h2>
+<section class="care-section">
+  <div class="container care-grid">
+    <figure class="care-photo">
+      <img
+        src="{{site.images.dogs}}"
+        width="1545"
+        height="1031"
+        alt="Five puppies wearing knitted rabbit-ear hats, photographed together"
+        loading="lazy"
+      />
+      <figcaption>Our dogs, photographed by Picnic Photography.</figcaption>
+    </figure>
+    <div class="care-copy">
+      <p class="eyebrow">Our approach</p>
+      <h2>Time to feel at ease</h2>
       <p>
-        At The Grooming Stable, we believe grooming should be a positive
-        experience — not a stressful one. We take our time, work at your dog's
-        pace, and treat every client like family.
+        Grooming is about more than how a coat looks. It should also be a
+        comfortable experience for your dog.
       </p>
       <p>
-        Based in Staffordshire, we welcome all breeds and coat types. Whether
-        it's your dog's first groom or their hundredth, you'll always receive
-        honest advice, transparent pricing, and results you'll love.
+        Violette takes time to get to know you and your dog, talks through your
+        wishes before every appointment and works at your dog's pace. Their
+        wellbeing guides the care we provide.
       </p>
-      <a class="button button-outline" href="/services/">View All Services</a>
+      <a class="text-link" href="/about/">Meet Violette</a>
     </div>
   </div>
 </section>
 <section class="section container" aria-labelledby="extras-heading">
   <div class="section-intro">
-    <p class="eyebrow">Premium extras</p>
-    <h2 id="extras-heading">A little something extra</h2>
-    <p>
-      Available to add to any appointment at an additional fee, our specialist
-      services address specific needs with expert care.
-    </p>
+    <p class="eyebrow">Additional care</p>
+    <h2 id="extras-heading">For individual needs</h2>
+    <p>{{extrasIntroduction}}</p>
   </div>
   {{extraCards}}
 </section>
-<section class="section section-muted">
-  <div class="container split">
-    <div class="split-copy">
-      <p class="eyebrow">Get started</p>
-      <h2>Ready to book?</h2>
+<section class="local-section">
+  <div class="container local-grid">
+    <div>
+      <p class="eyebrow">Find us</p>
+      <h2>A quiet corner of Sudbury Courtyard</h2>
       <p>
-        We'd love to welcome your dog to The Grooming Stable. Check availability
-        and book your appointment online — it only takes a moment.
+        Our salon is in the Old Ambulance Building at Sudbury Courtyard, near
+        Ashbourne in Derbyshire. Appointments are arranged individually, with
+        time to discuss your dog's needs.
       </p>
-      <a class="button" href="/contact/">Book an Appointment</a>
+      <a class="text-link" href="/contact/">Get in touch</a>
     </div>
-    {{image.booking}}
+    <div class="local-card">
+      <h3>The Grooming Stable</h3>
+      <address>{{site.address}}</address>
+      <p class="local-hours">{{site.openingHours}}</p>
+      <a href="tel:{{site.phone}}">{{site.phone}}</a>
+    </div>
+  </div>
+</section>
+<section class="section container faq-section" aria-labelledby="faq-heading">
+  <div>
+    <p class="eyebrow">Before your visit</p>
+    <h2 id="faq-heading">A few helpful details</h2>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Which groom is right for my dog?</summary>
+      <p>
+        A Full Groom covers a complete head-to-tail groom. Bath &amp; Tidy
+        includes shaping around the edges, while Bath and Brush is a freshen-up
+        for coat maintenance.
+        <a href="/services/">Compare our grooming services</a>, or ask Violette
+        for advice.
+      </p>
+    </details>
+    <details>
+      <summary>How much will my dog's groom cost?</summary>
+      <p>
+        Full Groom starts at £{{price.full}}, Bath &amp; Tidy at
+        £{{price.tidy}}, and Bath and Brush at £{{price.brush}}. Final pricing
+        depends on size, coat type, condition and individual needs. We agree the
+        price before starting.
+      </p>
+    </details>
+    <details>
+      <summary>Can I bring my puppy?</summary>
+      <p>
+        Puppy Introduction appointments are available from 12 weeks of age. They
+        offer a calm, positive first experience. Tell us about your puppy when
+        you enquire so we can discuss a suitable approach.
+      </p>
+    </details>
+    <details>
+      <summary>How do I arrange an appointment?</summary>
+      <p>
+        <a href="/contact/">Send an enquiry</a> with your dog's breed, coat and
+        preferred date, or call <a href="tel:{{site.phone}}">{{site.phone}}</a>.
+        We'll discuss the details and confirm your appointment personally.
+      </p>
+    </details>
   </div>
 </section>

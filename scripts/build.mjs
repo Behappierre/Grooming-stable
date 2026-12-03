@@ -1,13 +1,18 @@
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { seoHead, sitemap } from "./seo.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = path.join(root, "dist");
 const read = (relative) => readFile(path.join(root, relative), "utf8");
 const site = JSON.parse(await read("src/data/site.json"));
 const services = JSON.parse(await read("src/data/services.json"));
+const price = Object.fromEntries(
+  services.grooms.map((groom) => [groom.id, groom.price]),
+);
 const layout = await read("src/layout.html");
+const preview = process.env.CONTEXT !== "production";
 const escape = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -39,8 +44,8 @@ const icons = Object.fromEntries(
     `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${value}</svg>`,
   ]),
 );
-const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><p class="price">FROM £${escape(groom.price)}</p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul></article>`).join("")}</div>`;
-const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p><p class="extra-fee">Available at an additional fee</p></article>`).join("")}</div>`;
+const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><p class="price">From £${escape(groom.price)}</p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul><a class="card-link" href="/contact/">Discuss this service</a></article>`).join("")}</div>`;
+const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p></article>`).join("")}</div>`;
 const imageAlts = {
   salon: "The Grooming Stable salon",
   booking: "A dog at The Grooming Stable",
@@ -51,7 +56,7 @@ const images = Object.fromEntries(
     key,
     site.images[key]
       ? `<img class="content-photo" src="${escape(site.images[key])}" alt="${escape(alt)}" width="600" height="500" loading="lazy">`
-      : '<div class="photo-placeholder">Your photo here</div>',
+      : `<div class="founder-art"><img src="${escape(site.images.logo)}" width="440" height="444" alt="The Grooming Stable spaniel emblem" loading="lazy"><p>The Grooming Stable</p><span>Sudbury Courtyard</span></div>`,
   ]),
 );
 
@@ -59,30 +64,27 @@ const pages = [
   {
     key: "home",
     route: "",
-    title: `${site.name} — Luxury Dog Grooming in Staffordshire`,
-    description:
-      "Luxury dog grooming in Sudbury, Staffordshire. Full grooms, bath and brush, and bath and tidy, tailored to your dog's needs.",
+    title: `Dog Grooming in Sudbury | ${site.name}`,
+    description: `Personal dog grooming at Sudbury Courtyard, near Ashbourne. Full Groom from £${price.full}, Bath and Brush from £${price.brush}. Meet Violette and enquire today.`,
   },
   {
     key: "services",
     route: "services",
-    title: `Services & Pricing — ${site.name}`,
-    description:
-      "Explore our grooming services: Full Groom from £45, Bath and Brush from £35, Bath & Tidy from £40, plus specialist extras.",
+    title: `Dog Grooming Services & Prices in Sudbury | ${site.name}`,
+    description: `Full Groom from £${price.full}, Bath & Tidy from £${price.tidy}, Bath and Brush from £${price.brush}. Explore personal dog grooming at Sudbury Courtyard, Derbyshire.`,
   },
   {
     key: "about",
     route: "about",
-    title: `About Us — ${site.name}`,
+    title: `Meet Violette, Dog Groomer in Sudbury | ${site.name}`,
     description:
       "Meet Violette, Lead Groomer and Founder of The Grooming Stable, and discover our calm, caring approach.",
   },
   {
     key: "contact",
     route: "contact",
-    title: `Contact Us — ${site.name}`,
-    description:
-      "Enquire about an appointment at The Grooming Stable in Sudbury Courtyard. Tuesday–Saturday, by appointment only.",
+    title: `Book Dog Grooming in Sudbury | ${site.name}`,
+    description: `Enquire about dog grooming at Sudbury Courtyard, near Ashbourne. ${site.openingHours}.`,
   },
   {
     key: "thank-you",
@@ -117,13 +119,12 @@ for (const page of pages) {
   const navigation = [
     ["Home", "/", "home"],
     ["Services", "/services/", "services"],
-    ["Book", "/contact/", "book"],
     ["About", "/about/", "about"],
-    ["Contact", "/contact/", "contact"],
+    ["Contact Us", "/contact/", "contact", "button button-small nav-cta"],
   ]
     .map(
-      ([label, href, key]) =>
-        `<a href="${href}"${key === page.key ? ' aria-current="page"' : ""}>${label}</a>`,
+      ([label, href, key, classes]) =>
+        `<a href="${href}"${classes ? ` class="${classes}"` : ""}${key === page.key ? ' aria-current="page"' : ""}>${label}</a>`,
     )
     .join("\n        ");
   const escapedSite = JSON.parse(
@@ -136,17 +137,19 @@ for (const page of pages) {
     title: escape(page.title),
     description: escape(page.description),
     navigation,
+    pageKey: page.key,
+    seoHead: seoHead(site, page, preview),
+    price,
     year: new Date().getFullYear(),
     groomCards,
     extraCards,
+    extrasIntroduction: escape(services.extrasIntroduction),
     image: images,
     icon: icons,
     serviceOptions: [...services.grooms, ...services.extras]
       .map((service) => `<option>${escape(service.name)}</option>`)
       .join(""),
-    heroStyle: site.images.hero
-      ? ` style="background-image:linear-gradient(110deg,#292f28aa,#33392b66),url('${escape(site.images.hero)}')"`
-      : "",
+    heroStyle: "",
   };
   values.content = render(await read(`src/pages/${page.key}.html`), values);
   const output =
@@ -156,4 +159,14 @@ for (const page of pages) {
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, render(layout, values));
 }
+await writeFile(path.join(dist, "sitemap.xml"), sitemap(site, pages));
+await writeFile(
+  path.join(dist, "robots.txt"),
+  `User-agent: *\n${preview ? "Disallow: /" : "Allow: /"}\nSitemap: ${site.url}/sitemap.xml\n`,
+);
+if (preview)
+  await writeFile(
+    path.join(dist, "_headers"),
+    "/*\n  X-Robots-Tag: noindex, nofollow\n",
+  );
 console.log(`Built ${pages.length} pages in dist/.`);

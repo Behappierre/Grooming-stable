@@ -1,5 +1,5 @@
-// The pages and enquiry form work without JavaScript. This only enhances the menu
-// and stops a local preview from pretending to send a real enquiry.
+// The content and enquiry form work without JavaScript. These are small,
+// optional enhancements for navigation and local previews.
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#main-nav");
 

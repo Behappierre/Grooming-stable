@@ -1,91 +1,92 @@
 # The Grooming Stable
 
-A small, maintainable static website recreating the original Airo preview's **four-page layout**: Home, Services, About and Contact. There is no framework, database, CMS, runtime dependency or package installation step. Node.js 22 or newer builds ordinary HTML files.
+A restrained website for a dog grooming salon in Sudbury Courtyard, near Ashbourne. The original sage and cream palette, Cormorant Garamond headings, Lato body text and spaniel emblem form a quiet, personal design. Home, Services, About and Contact remain ordinary static pages.
 
-## Run locally
+The revised preview responds to Violette's feedback: lighter typography, understated wording, no moving strip, no promotional closing banner, and no lime/coral accents, stickers or rotating cards. A white-and-brown working Cocker Spaniel replaces the tan dog, on a soft neutral background.
+
+**No framework. No runtime dependencies. No database. No installation step.** Node.js 22+ builds readable HTML from a shared layout, page files and two content files.
+
+## Run and check
 
 ```sh
 npm run dev
 ```
 
-Open **http://127.0.0.1:4173**. After editing a source file, run `npm run build` and refresh your browser. The preview server keeps running. Stop it with Ctrl+C.
+Open http://127.0.0.1:4173. After editing, run `npm run build` and refresh. Stop the server with Ctrl+C.
 
 ```sh
-npm run build  # generate dist/
-npm run check  # validate pages, internal links/assets, labels and form structure
+npm run build
+npm run check
 ```
 
-`dist/` is generated and ignored by Git. Edit the source files below, then rebuild. No `npm install` is required.
+`dist/` is generated and ignored. Edit the source, not the generated files. No `npm install` is needed.
 
-## Where to make changes
+## Everyday edits
 
-| Change                                         | File                                                                 |
-| ---------------------------------------------- | -------------------------------------------------------------------- |
-| Phone, address, opening hours, logo and photos | `src/data/site.json`                                                 |
-| Service names, prices, inclusions and extras   | `src/data/services.json`                                             |
-| Text or sections on a page                     | `src/pages/home.html`, `services.html`, `about.html`, `contact.html` |
-| Header, navigation and footer                  | `src/layout.html` (navigation labels are in `scripts/build.mjs`)     |
-| Colours, spacing, fonts and responsive layouts | `public/assets/styles.css` (shared colours at the top)               |
-| Mobile menu behaviour and local form guard     | `public/assets/site.js`                                              |
-| Build and local preview                        | `scripts/build.mjs`, `scripts/serve.mjs`                             |
+| Change                                                          | File                       |
+| --------------------------------------------------------------- | -------------------------- |
+| Phone, email, address, hours, domain and image paths            | `src/data/site.json`       |
+| Prices, services, inclusions and the shared extras introduction | `src/data/services.json`   |
+| Page copy or sections                                           | `src/pages/`               |
+| Shared header and footer                                        | `src/layout.html`          |
+| Colours, fonts, spacing and responsive layout                   | `public/assets/styles.css` |
+| Mobile menu and local preview guard                             | `public/assets/site.js`    |
+| Page titles, descriptions and navigation labels                 | `scripts/build.mjs`        |
+| Canonical URLs, social tags, business schema and sitemap        | `scripts/seo.mjs`          |
 
-The build uses simple `{{named.tokens}}` to insert shared content. Unknown tokens fail the build. Prices and extras on both Home and Services come from the same JSON file, which also supplies the enquiry form's service options.
+Visible prices, service cards, FAQ prices and page descriptions are generated from the same services data. The stable `id` fields keep prices connected even if you reorder the cards. Shared contact details, structured address and opening hours are in `site.json`; update both the readable and structured versions together.
 
-## Images and fonts
+The build inserts simple `{{named.tokens}}`; unknown tokens stop the build.
 
-The original transparent spaniel emblem was extracted from the HTML at the user-supplied `https://thegroomingstable.netlify.app/`. The first preview remains the layout reference; the supplied Netlify page has a different single-page design.
+## GitHub → Netlify previews
 
-Add images to `public/assets/`, then set root-relative paths in `src/data/site.json`, for example:
+Netlify project: **groomingstable**. GitHub repository: **Behappierre/Grooming-stable**. The live site is **https://grooming-stable.co.uk**.
 
-```json
-"images": {
-  "logo": "/assets/emblem.webp",
-  "hero": "/assets/salon-wide.jpg",
-  "salon": "/assets/salon.jpg",
-  "booking": "/assets/happy-dog.jpg",
-  "founder": "/assets/violette.jpg"
-}
-```
+1. Push a feature branch and open a pull request against `main`.
+2. Netlify builds its Deploy Preview from that GitHub commit.
+3. Check the preview URL attached to the pull request.
+4. Merge when the design is approved. The production build then runs from `main`.
 
-Empty photo paths display a `Your photo here` placeholder. An empty hero path uses the muted gradient seen in the preview. The original logo's typography is recreated using live text beside the recovered emblem. Exact original Airo CSS, original photos and mobile screenshots were unavailable, so the styling and responsive layout are a reconstruction rather than a source-code copy.
-
-Cormorant Garamond and Lato are served locally. Their SIL Open Font Licences are in `public/assets/fonts/`. Font sources: [Google Fonts Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) and [Google Fonts Lato](https://github.com/google/fonts/tree/main/ofl/lato).
-
-## Netlify deployment — when the site is provided
-
-The repository is ready, but has not been deployed by this project. Connect the requested Netlify site to this repository:
-
-| Setting           | Value                            |
+| Netlify setting   | Value                            |
 | ----------------- | -------------------------------- |
-| Production branch | `main`                           |
 | Build command     | `npm run build && npm run check` |
 | Publish directory | `dist`                           |
 | Node version      | `22`                             |
 
-These settings are in `netlify.toml`. Real directories serve `/services/`, `/about/`, `/contact/` and `/thank-you/`, including direct visits and refreshes. No SPA fallback is needed. `404.html` provides the error page.
+`.netlify/` contains ignored machine-local linking state. No credentials belong in Git.
 
-### Contact form
+## Search and indexing
 
-The Contact page includes a static Netlify Forms definition, browser validation, a spam honeypot and a custom thank-you page. No mail service credentials are stored in the repository.
+The build supplies local page titles/descriptions, production canonical URLs, Open Graph metadata, LocalBusiness and breadcrumb JSON-LD, `sitemap.xml` and `robots.txt`. Structured facts use the address, telephone and hours supplied for the business. There are no invented ratings, reviews, awards or availability claims.
 
-1. Enable **form detection** on the selected Netlify site before deployment.
-2. Deploy and confirm Netlify lists the `contact` form.
-3. Set up the desired submission notification recipient in Netlify.
-4. Send one genuine test enquiry and verify it arrives before launch.
+Only builds with `CONTEXT=production` make the four public pages indexable. Other builds generate `noindex` meta tags, an `X-Robots-Tag` header file and a disallowing robots file. Thank-you and error pages remain excluded. Netlify sets `CONTEXT` automatically. A local build is deliberately a preview.
 
-See [Netlify Forms setup](https://docs.netlify.com/manage/forms/setup/). The local server intentionally rejects POST requests, and the local browser script explicitly says that no enquiry was sent. Static hosting alone does not process enquiries. Opening the thank-you page directly does not confirm a submission.
+Before launch, confirm the canonical domain in `site.json`, verify business details and register the production site with Search Console. Maintain the Google Business Profile with accurate details, genuine photos and reviews. No code or SEO score guarantees a first-place ranking. Guidance: [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [LocalBusiness structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business).
 
-Booking links open the enquiry form, matching the first preview. No calendar, payment or automatic appointment confirmation is implied.
+Sudbury Courtyard is in Derbyshire; the earlier preview's Staffordshire/Vernon Arms wording was replaced. Location reference: [Sudbury Estate](https://sudburyestate.com/the-courtyard-sudbury-estate.html).
 
-## Content to review before launch
+## Enquiries
 
-- Supply salon, dog and founder photos if wanted.
-- Confirm the service prices, opening hours, founder biography and location wording copied from the preview. Its footer also says “The Vernon Arms, Sudbury, Staffordshire”; this is retained in `footerLocation` for review.
-- Confirm form receipt and notification delivery on the chosen Netlify site.
-- Visually review desktop and mobile pages. The initial reference was viewed in Chrome, but browser automation later stopped, so the recreated pages still need a visual browser comparison.
+The Contact page uses Netlify Forms with native validation, a spam honeypot and a thank-you page. The `contact` form is registered on the existing Netlify project. Email notifications are configured for `info@grooming-stable.co.uk`, and that recipient has been confirmed through Netlify's confirmation email. The custom notification subject is `New enquiry - The Grooming Stable`; replying to a notification uses the visitor's submitted email address.
+
+On 3 December 2026, one clearly labelled website functionality test was submitted through the hosted preview. The browser reached the thank-you page, the submitted fields were verified in Netlify, and the owner confirmed that the email notification arrived in the business inbox. The test did not request an appointment.
+
+Public email links and structured business data use the `email` field in `site.json`. The notification destination is a separate Netlify setting under Forms > Submission notifications: update and confirm it there too if the business email changes. No notification credentials are stored in the repository.
+
+Booking links start an enquiry. Violette personally confirms the appointment; no live calendar, payments or automatic appointment confirmation is implied. Local previews block submission and explicitly state that no message was sent. No email API key is required. [Netlify Forms setup](https://docs.netlify.com/manage/forms/setup/).
+
+## Artwork and accessibility
+
+The recovered spaniel emblem is `public/assets/emblem.webp`. The original source was the user-supplied `https://thegroomingstable.netlify.app/`.
+
+The family dog photograph is `public/assets/our-dogs-picnic-photography.webp`, supplied by the owner and credited to Picnic Photography. It appears beside the homepage's care section. The full photograph, including the photographer's watermark, is retained; responsive sizing preserves its proportions. Replace the `dogs` image path in `site.json` to change it later.
+
+The hero portrait is `public/assets/working-cocker.webp` (1024 × 1536, about 86 KB). It is illustrative artwork generated with the built-in image-generation tool, not a real customer dog or a grooming result. The footer and alternative text make that distinction. Replace its path in `site.json` to use genuine photography later. No fabricated founder portrait is used.
+
+Edit prompt: “Replace the tan show-type cocker with a photorealistic white-and-brown working English Cocker Spaniel: compact athletic field-bred proportions, lean natural body, shorter practical coat with modest feathering, brown ears and head with a narrow white blaze, and brown patching on a predominantly white body. Friendly attentive eyes, gentle closed-mouth expression, seated facing camera with head slightly tilted and all ears and paws in frame. Replace the lime backdrop with warm stone/ivory, understated shadow and soft window light. Keep a vertical portrait. No saturated colours, props, text, people or watermark. Illustrative imagery, not a real salon client.”
+
+Cormorant Garamond and Lato are served locally; their SIL Open Font Licences are under `public/assets/fonts/`. The hero image has dimensions and a high fetch priority; other images load lazily. Navigation works without JavaScript. The menu supports Escape and keyboard focus. FAQs use native `<details>`. There is no decorative animation; subtle hover transitions respect reduced-motion settings.
 
 ## Validation
 
-`npm run check` checks the generated output for unresolved tokens, missing internal destinations and assets, duplicate IDs, one main heading per page, linked labels, image alternatives and the Netlify form contract. It does not assert pixel fidelity or delivery through a deployed form.
-
-Initial local verification also covered HTTP routes and assets, direct page visits, 404 responses, rejected local POSTs, path traversal protection, and the client script's mobile-menu state transitions and local form guard. A live Netlify form submission remains to be tested after deployment.
+`npm run check` verifies generated pages, links/assets, one main heading per page, IDs, labels, image alternatives, form structure, canonical URLs, parseable structured data, sitemap contents and context-specific indexing rules. Both production and preview builds should pass. It does not claim Google Rich Results eligibility, a search ranking or live email delivery.

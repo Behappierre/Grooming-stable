@@ -6,17 +6,18 @@
     <meta name="theme-color" content="#f8f5ef" />
     <title>{{title}}</title>
     <meta name="description" content="{{description}}" />
+    {{seoHead}}
     <link rel="icon" href="{{site.images.logo}}" type="image/webp" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <script src="/assets/site.js" defer></script>
   </head>
-  <body>
+  <body class="page-{{pageKey}}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header tartan-top">
       <div class="header-inner container">
         <a class="brand" href="/" aria-label="{{site.name}} home"
           ><img src="{{site.images.logo}}" width="48" height="48" alt="" /><span
-            >{{site.name}}</span
+            >The Grooming Stable</span
           ></a
         >
         <button
@@ -31,7 +32,6 @@
         </button>
         <nav id="main-nav" class="main-nav" aria-label="Main navigation">
           {{navigation}}
-          <a class="button button-small nav-cta" href="/contact/">Contact Us</a>
         </nav>
       </div>
     </header>
@@ -46,31 +46,37 @@
               height="48"
               alt=""
               loading="lazy"
-            /><span>{{site.name}}</span></a
+            /><span>The Grooming Stable</span></a
           >
           <p>
-            Luxury dog grooming in the heart of Staffordshire. Every dog
-            deserves to feel their very best.
+            Personal dog grooming in Sudbury Courtyard, near Ashbourne. A calm,
+            caring approach to your dog's individual needs.
           </p>
         </div>
         <div>
           <h2>Quick Links</h2>
           <nav aria-label="Footer links">
             <a href="/">Home</a><a href="/services/">Services &amp; Pricing</a
-            ><a href="/contact/">Contact Us</a><a href="/about/">About Us</a
-            ><a href="/contact/">Contact</a>
+            ><a href="/about/">About Us</a><a href="/contact/">Contact Us</a>
           </nav>
         </div>
         <div class="footer-contact">
           <h2>Find Us</h2>
           <p>{{icon.pin}}<span>{{site.address}}</span></p>
           <p>{{icon.phone}}<a href="tel:{{site.phone}}">{{site.phone}}</a></p>
-          <p>{{icon.mail}}<a href="/contact/">Send an enquiry</a></p>
+          <p>
+            {{icon.mail}}<a class="email-link" href="mailto:{{site.email}}"
+              >{{site.email}}</a
+            >
+          </p>
         </div>
       </div>
       <div class="container footer-bottom">
         <p>© {{year}} {{site.name}}. All rights reserved.</p>
         <p>{{site.footerLocation}}</p>
+      </div>
+      <div class="container image-credit">
+        The Cocker Spaniel portrait is illustrative artwork.
       </div>
     </footer>
   </body>
