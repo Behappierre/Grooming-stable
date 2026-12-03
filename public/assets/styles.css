@@ -391,21 +391,19 @@ svg.icon {
   gap: 85px;
   align-items: center;
 }
-.care-note {
-  text-align: center;
-  background: var(--sage-soft);
-  padding: 36px 30px;
-  border: 1px solid #d0d6c8;
+.care-photo {
+  margin: 0;
 }
-.care-note img {
-  width: 150px;
-  height: 155px;
-  object-fit: contain;
-  margin: 0 auto 25px;
+.care-photo img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
 }
-.care-note p {
-  font: 400 2.35rem/1.2 var(--serif);
-  color: var(--forest);
+.care-photo figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 .care-copy h2 {
   margin-bottom: 25px;
@@ -1018,20 +1016,6 @@ form > .button {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 35px;
-  }
-  .care-note {
-    max-width: 450px;
-    width: 100%;
-    margin: auto;
-    padding: 30px;
-  }
-  .care-note img {
-    width: 130px;
-    height: 135px;
-    margin-bottom: 20px;
-  }
-  .care-note p {
-    font-size: 2.15rem;
   }
   .care-copy {
     text-align: left;

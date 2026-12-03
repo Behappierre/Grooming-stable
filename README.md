@@ -75,6 +75,8 @@ Booking links start an enquiry. Violette personally confirms the appointment; no
 
 The recovered spaniel emblem is `public/assets/emblem.webp`. The original source was the user-supplied `https://thegroomingstable.netlify.app/`.
 
+The family dog photograph is `public/assets/our-dogs-picnic-photography.webp`, supplied by the owner and credited to Picnic Photography. It appears beside the homepage's care section. The full photograph, including the photographer's watermark, is retained; responsive sizing preserves its proportions. Replace the `dogs` image path in `site.json` to change it later.
+
 The hero portrait is `public/assets/working-cocker.webp` (1024 × 1536, about 86 KB). It is illustrative artwork generated with the built-in image-generation tool, not a real customer dog or a grooming result. The footer and alternative text make that distinction. Replace its path in `site.json` to use genuine photography later. No fabricated founder portrait is used.
 
 Edit prompt: “Replace the tan show-type cocker with a photorealistic white-and-brown working English Cocker Spaniel: compact athletic field-bred proportions, lean natural body, shorter practical coat with modest feathering, brown ears and head with a narrow white blaze, and brown patching on a predominantly white body. Friendly attentive eyes, gentle closed-mouth expression, seated facing camera with head slightly tilted and all ears and paws in frame. Replace the lime backdrop with warm stone/ivory, understated shadow and soft window light. Keep a vertical portrait. No saturated colours, props, text, people or watermark. Illustrative imagery, not a real salon client.”
