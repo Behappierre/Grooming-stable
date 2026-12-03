@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "A small, dependency-free static website for The Grooming Stable.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
