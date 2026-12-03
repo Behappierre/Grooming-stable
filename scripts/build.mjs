@@ -44,7 +44,7 @@ const icons = Object.fromEntries(
     `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${value}</svg>`,
   ]),
 );
-const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><div class="groom-icon">${icons[groom.icon]}</div><p class="price">FROM <strong>£${escape(groom.price)}</strong></p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul><a class="card-link" href="/contact/">Enquire about ${escape(groom.name)}</a></article>`).join("")}</div>`;
+const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><p class="price">From £${escape(groom.price)}</p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul><a class="card-link" href="/contact/">Discuss this service</a></article>`).join("")}</div>`;
 const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p><p class="extra-fee">Available at an additional fee</p></article>`).join("")}</div>`;
 const imageAlts = {
   salon: "The Grooming Stable salon",
@@ -56,7 +56,7 @@ const images = Object.fromEntries(
     key,
     site.images[key]
       ? `<img class="content-photo" src="${escape(site.images[key])}" alt="${escape(alt)}" width="600" height="500" loading="lazy">`
-      : `<div class="founder-art" aria-label="Violette, founder of The Grooming Stable"><img src="${escape(site.images.logo)}" width="440" height="444" alt="The Grooming Stable spaniel emblem" loading="lazy"><p>Care is<br><span>our signature.</span></p></div>`,
+      : `<div class="founder-art"><img src="${escape(site.images.logo)}" width="440" height="444" alt="The Grooming Stable spaniel emblem" loading="lazy"><p>The Grooming Stable</p><span>Sudbury Courtyard</span></div>`,
   ]),
 );
 

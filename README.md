@@ -1,6 +1,8 @@
 # The Grooming Stable
 
-A bold, playful website for a dog grooming salon in Sudbury Courtyard, near Ashbourne. Oversized typography, forest green, lime and coral sit alongside the original spaniel emblem. Home, Services, About and Contact remain ordinary static pages.
+A restrained website for a dog grooming salon in Sudbury Courtyard, near Ashbourne. The original sage and cream palette, Cormorant Garamond headings, Lato body text and spaniel emblem form a quiet, personal design. Home, Services, About and Contact remain ordinary static pages.
+
+The revised preview responds to Violette's feedback: lighter typography, understated wording, no moving strip, no promotional closing banner, and no lime/coral accents, stickers or rotating cards. A white-and-brown working Cocker Spaniel replaces the tan dog, on a soft neutral background.
 
 **No framework. No runtime dependencies. No database. No installation step.** Node.js 22+ builds readable HTML from a shared layout, page files and two content files.
 
@@ -28,7 +30,7 @@ npm run check
 | Page copy or sections                                    | `src/pages/`               |
 | Shared header and footer                                 | `src/layout.html`          |
 | Colours, fonts, spacing and responsive layout            | `public/assets/styles.css` |
-| Menu and animation controls                              | `public/assets/site.js`    |
+| Mobile menu and local preview guard                      | `public/assets/site.js`    |
 | Page titles, descriptions and navigation labels          | `scripts/build.mjs`        |
 | Canonical URLs, social tags, business schema and sitemap | `scripts/seo.mjs`          |
 
@@ -73,11 +75,11 @@ Booking links start an enquiry. Violette personally confirms the appointment; no
 
 The recovered spaniel emblem is `public/assets/emblem.webp`. The original source was the user-supplied `https://thegroomingstable.netlify.app/`.
 
-The hero portrait is `public/assets/cocker-campaign.webp` (1024 × 1536, about 121 KB). It is illustrative campaign artwork generated with the built-in image-generation tool, not a real customer dog or a grooming result. The footer and alternative text make that distinction. Replace its path in `site.json` to use genuine photography later. No fabricated founder portrait is used.
+The hero portrait is `public/assets/working-cocker.webp` (1024 × 1536, about 86 KB). It is illustrative artwork generated with the built-in image-generation tool, not a real customer dog or a grooming result. The footer and alternative text make that distinction. Replace its path in `site.json` to use genuine photography later. No fabricated founder portrait is used.
 
-Generation prompt: “Photorealistic studio editorial portrait of one charming golden English cocker spaniel, freshly groomed long ears, head slightly tilted, happy open mouth, natural anatomy. Sitting facing camera with chest and paws visible, whole head and ears in frame. Seamless chartreuse/lime background, subtle floor shadow, soft fashion lighting, crisp fur, vertical composition and room above the head. No text, logos, accessories, people, equipment or watermark. Illustrative campaign artwork, not a real salon client.”
+Edit prompt: “Replace the tan show-type cocker with a photorealistic white-and-brown working English Cocker Spaniel: compact athletic field-bred proportions, lean natural body, shorter practical coat with modest feathering, brown ears and head with a narrow white blaze, and brown patching on a predominantly white body. Friendly attentive eyes, gentle closed-mouth expression, seated facing camera with head slightly tilted and all ears and paws in frame. Replace the lime backdrop with warm stone/ivory, understated shadow and soft window light. Keep a vertical portrait. No saturated colours, props, text, people or watermark. Illustrative imagery, not a real salon client.”
 
-Bricolage Grotesque, Cormorant Garamond and Lato are served locally; their SIL Open Font Licences are under `public/assets/fonts/`. The hero image has dimensions and a high fetch priority; other images load lazily. Navigation works without JavaScript. The menu supports Escape and keyboard focus. FAQs use native `<details>`. Decorative animation has a pause button and respects reduced-motion settings.
+Cormorant Garamond and Lato are served locally; their SIL Open Font Licences are under `public/assets/fonts/`. The hero image has dimensions and a high fetch priority; other images load lazily. Navigation works without JavaScript. The menu supports Escape and keyboard focus. FAQs use native `<details>`. There is no decorative animation; subtle hover transitions respect reduced-motion settings.
 
 ## Validation
 

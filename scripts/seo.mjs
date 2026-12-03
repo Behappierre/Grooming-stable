@@ -61,7 +61,7 @@ export function seoHead(site, page, preview) {
     <meta property="og:description" content="${escape(page.description)}">
     <meta property="og:url" content="${escape(url)}">
     <meta property="og:image" content="${escape(image)}">
-    <meta property="og:image:alt" content="Illustrative golden cocker spaniel campaign portrait">
+    <meta property="og:image:alt" content="Illustrative white-and-brown working Cocker Spaniel portrait">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">${json(business)}</script>
     <script type="application/ld+json">${json(breadcrumb)}</script>`;
