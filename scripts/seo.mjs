@@ -22,7 +22,7 @@ export function seoHead(site, page, preview) {
     url: site.url,
     telephone: site.phone.replace(/^0/, "+44"),
     description:
-      "Personal dog grooming at Sudbury Courtyard, near Ashbourne, Derbyshire. Full grooms, bath and brush, bath and tidy, and puppy introductions.",
+      "Personal dog grooming at Sudbury Courtyard, near Ashbourne, Derbyshire. Full grooms, bath and tidy, bath and brush, and puppy introductions.",
     address: { "@type": "PostalAddress", ...site.structuredAddress },
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", ...site.structuredHours },

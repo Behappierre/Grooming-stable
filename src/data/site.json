@@ -4,7 +4,7 @@
   "phone": "07412726720",
   "address": "Old Ambulance Building, 4 Sudbury Courtyard, Main Road, Sudbury, Ashbourne, DE6 5EB",
   "shortAddress": "Old Ambulance Building, 4 Sudbury Courtyard, DE6 5EB",
-  "openingHours": "Tuesday – Saturday, 9am – 5pm (appointment only)",
+  "openingHours": "Wednesday – Sunday, 9am – 5pm (appointment only)",
   "responseTime": "We aim to reply within 24 hours",
   "structuredAddress": {
     "streetAddress": "Old Ambulance Building, 4 Sudbury Courtyard, Main Road",
@@ -14,7 +14,7 @@
     "addressCountry": "GB"
   },
   "structuredHours": {
-    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     "opens": "09:00",
     "closes": "17:00"
   },

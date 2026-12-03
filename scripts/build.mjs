@@ -45,7 +45,7 @@ const icons = Object.fromEntries(
   ]),
 );
 const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><p class="price">From £${escape(groom.price)}</p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul><a class="card-link" href="/contact/">Discuss this service</a></article>`).join("")}</div>`;
-const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p><p class="extra-fee">Available at an additional fee</p></article>`).join("")}</div>`;
+const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p></article>`).join("")}</div>`;
 const imageAlts = {
   salon: "The Grooming Stable salon",
   booking: "A dog at The Grooming Stable",
@@ -71,7 +71,7 @@ const pages = [
     key: "services",
     route: "services",
     title: `Dog Grooming Services & Prices in Sudbury | ${site.name}`,
-    description: `Full Groom from £${price.full}, Bath and Brush from £${price.brush}, Bath & Tidy from £${price.tidy}. Explore personal dog grooming at Sudbury Courtyard, Derbyshire.`,
+    description: `Full Groom from £${price.full}, Bath & Tidy from £${price.tidy}, Bath and Brush from £${price.brush}. Explore personal dog grooming at Sudbury Courtyard, Derbyshire.`,
   },
   {
     key: "about",
@@ -84,8 +84,7 @@ const pages = [
     key: "contact",
     route: "contact",
     title: `Book Dog Grooming in Sudbury | ${site.name}`,
-    description:
-      "Enquire about an appointment at The Grooming Stable in Sudbury Courtyard. Tuesday–Saturday, by appointment only.",
+    description: `Enquire about dog grooming at Sudbury Courtyard, near Ashbourne. ${site.openingHours}.`,
   },
   {
     key: "thank-you",
@@ -121,11 +120,11 @@ for (const page of pages) {
     ["Home", "/", "home"],
     ["Services", "/services/", "services"],
     ["About", "/about/", "about"],
-    ["Contact", "/contact/", "contact"],
+    ["Contact Us", "/contact/", "contact", "button button-small nav-cta"],
   ]
     .map(
-      ([label, href, key]) =>
-        `<a href="${href}"${key === page.key ? ' aria-current="page"' : ""}>${label}</a>`,
+      ([label, href, key, classes]) =>
+        `<a href="${href}"${classes ? ` class="${classes}"` : ""}${key === page.key ? ' aria-current="page"' : ""}>${label}</a>`,
     )
     .join("\n        ");
   const escapedSite = JSON.parse(
@@ -144,6 +143,7 @@ for (const page of pages) {
     year: new Date().getFullYear(),
     groomCards,
     extraCards,
+    extrasIntroduction: escape(services.extrasIntroduction),
     image: images,
     icon: icons,
     serviceOptions: [...services.grooms, ...services.extras]

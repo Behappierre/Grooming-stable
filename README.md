@@ -23,16 +23,16 @@ npm run check
 
 ## Everyday edits
 
-| Change                                                   | File                       |
-| -------------------------------------------------------- | -------------------------- |
-| Phone, address, hours, domain and image paths            | `src/data/site.json`       |
-| Prices, services, inclusions and extras                  | `src/data/services.json`   |
-| Page copy or sections                                    | `src/pages/`               |
-| Shared header and footer                                 | `src/layout.html`          |
-| Colours, fonts, spacing and responsive layout            | `public/assets/styles.css` |
-| Mobile menu and local preview guard                      | `public/assets/site.js`    |
-| Page titles, descriptions and navigation labels          | `scripts/build.mjs`        |
-| Canonical URLs, social tags, business schema and sitemap | `scripts/seo.mjs`          |
+| Change                                                          | File                       |
+| --------------------------------------------------------------- | -------------------------- |
+| Phone, address, hours, domain and image paths                   | `src/data/site.json`       |
+| Prices, services, inclusions and the shared extras introduction | `src/data/services.json`   |
+| Page copy or sections                                           | `src/pages/`               |
+| Shared header and footer                                        | `src/layout.html`          |
+| Colours, fonts, spacing and responsive layout                   | `public/assets/styles.css` |
+| Mobile menu and local preview guard                             | `public/assets/site.js`    |
+| Page titles, descriptions and navigation labels                 | `scripts/build.mjs`        |
+| Canonical URLs, social tags, business schema and sitemap        | `scripts/seo.mjs`          |
 
 Visible prices, service cards, FAQ prices and page descriptions are generated from the same services data. The stable `id` fields keep prices connected even if you reorder the cards. Shared contact details, structured address and opening hours are in `site.json`; update both the readable and structured versions together.
 
