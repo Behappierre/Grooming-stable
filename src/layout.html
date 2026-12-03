@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f5ef" />
+    <meta name="theme-color" content="#173e34" />
     <title>{{title}}</title>
     <meta name="description" content="{{description}}" />
+    {{seoHead}}
     <link rel="icon" href="{{site.images.logo}}" type="image/webp" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <script src="/assets/site.js" defer></script>
   </head>
-  <body>
+  <body class="page-{{pageKey}}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header tartan-top">
       <div class="header-inner container">
         <a class="brand" href="/" aria-label="{{site.name}} home"
           ><img src="{{site.images.logo}}" width="48" height="48" alt="" /><span
-            >{{site.name}}</span
+            >the grooming<br /><strong>stable.</strong></span
           ></a
         >
         <button
@@ -31,7 +32,9 @@
         </button>
         <nav id="main-nav" class="main-nav" aria-label="Main navigation">
           {{navigation}}
-          <a class="button button-small nav-cta" href="/contact/">Contact Us</a>
+          <a class="button button-small nav-cta" href="/contact/"
+            >Let's talk dogs</a
+          >
         </nav>
       </div>
     </header>
@@ -46,11 +49,11 @@
               height="48"
               alt=""
               loading="lazy"
-            /><span>{{site.name}}</span></a
+            /><span>the grooming<br /><strong>stable.</strong></span></a
           >
           <p>
-            Luxury dog grooming in the heart of Staffordshire. Every dog
-            deserves to feel their very best.
+            Good dogs. Great hair. Personal dog grooming in Sudbury Courtyard,
+            near Ashbourne. Gentle by nature. Big on personality.
           </p>
         </div>
         <div>
@@ -71,6 +74,10 @@
       <div class="container footer-bottom">
         <p>© {{year}} {{site.name}}. All rights reserved.</p>
         <p>{{site.footerLocation}}</p>
+      </div>
+      <div class="container image-credit">
+        Campaign dog portrait is illustrative artwork. Every real dog gets
+        individual care.
       </div>
     </footer>
   </body>

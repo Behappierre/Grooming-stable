@@ -1,5 +1,5 @@
-// The pages and enquiry form work without JavaScript. This only enhances the menu
-// and stops a local preview from pretending to send a real enquiry.
+// The content and enquiry form work without JavaScript. These are small,
+// optional enhancements for navigation, decorative motion and local previews.
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#main-nav");
 
@@ -47,4 +47,20 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
       status.hidden = false;
       status.focus();
     });
+}
+
+const motionToggle = document.querySelector(".motion-toggle");
+if (motionToggle) {
+  motionToggle.hidden = false;
+  document.documentElement.classList.add("motion-ready");
+  motionToggle.addEventListener("click", () => {
+    const paused = motionToggle.getAttribute("aria-pressed") !== "true";
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    motionToggle.textContent = paused ? "Play" : "Pause";
+    motionToggle.setAttribute(
+      "aria-label",
+      paused ? "Play decorative animation" : "Pause decorative animation",
+    );
+    document.documentElement.classList.toggle("motion-paused", paused);
+  });
 }

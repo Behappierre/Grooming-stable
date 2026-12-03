@@ -15,6 +15,7 @@ const mime = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".ttf": "font/ttf",
+  ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
 };
 const server = http.createServer(async (request, response) => {

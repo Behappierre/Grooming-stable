@@ -1,6 +1,8 @@
 {
   "grooms": [
     {
+      "id": "full",
+      "icon": "scissors",
       "name": "Full Groom",
       "price": 45,
       "description": "Our most comprehensive service — a complete head-to-tail groom for dogs who deserve the full treatment.",
@@ -14,6 +16,8 @@
       ]
     },
     {
+      "id": "brush",
+      "icon": "comb",
       "name": "Bath and Brush",
       "price": 35,
       "description": "A quick freshen up to maintain coat health and keep pesky knots away.",
@@ -25,6 +29,8 @@
       ]
     },
     {
+      "id": "tidy",
+      "icon": "sparkle",
       "name": "Bath & Tidy",
       "price": 40,
       "description": "A thorough cleanse and professional dry, tidying up areas that need a bit of shaping.",
