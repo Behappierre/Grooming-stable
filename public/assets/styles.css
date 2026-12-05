@@ -826,6 +826,62 @@ form > .button {
   font-size: 0.75rem;
   line-height: 1.5;
 }
+/* Owner-managed notices and news keep the salon's quiet, editorial style. */
+.salon-announcement {
+  background: var(--sage-soft);
+  border-bottom: 1px solid var(--line);
+  padding-block: 22px;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.announcement-title {
+  color: var(--forest);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.salon-announcement .update-message {
+  max-width: 80ch;
+}
+.news-section {
+  border-bottom: 1px solid var(--line);
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 36px;
+}
+.update-item {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  overflow-wrap: anywhere;
+}
+.update-item .eyebrow {
+  margin-bottom: 10px;
+}
+.update-item h3 {
+  margin-bottom: 14px;
+}
+.update-date {
+  color: var(--sage-dark);
+  margin-bottom: 16px;
+  font-size: 0.9375rem;
+}
+.update-message {
+  max-width: 75ch;
+}
+.update-message p + p {
+  margin-top: 12px;
+}
+.update-link {
+  display: inline-block;
+  margin-top: 16px;
+}
+.update-photo {
+  width: 100%;
+  height: auto;
+  margin-bottom: 22px;
+}
 [hidden] {
   display: none !important;
 }

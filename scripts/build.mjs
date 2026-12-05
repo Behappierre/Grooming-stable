@@ -2,12 +2,15 @@ import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { seoHead, sitemap } from "./seo.mjs";
+import { renderUpdates } from "./updates.mjs";
+import { exampleUpdates } from "./updates-preview.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = path.join(root, "dist");
 const read = (relative) => readFile(path.join(root, relative), "utf8");
 const site = JSON.parse(await read("src/data/site.json"));
 const services = JSON.parse(await read("src/data/services.json"));
+const updates = await renderUpdates(JSON.parse(await read("src/data/updates.json")), root);
 const price = Object.fromEntries(
   services.grooms.map((groom) => [groom.id, groom.price]),
 );
@@ -150,6 +153,8 @@ for (const page of pages) {
       .map((service) => `<option>${escape(service.name)}</option>`)
       .join(""),
     heroStyle: "",
+    announcement: ["home", "services", "about", "contact"].includes(page.key) ? updates.announcement : "",
+    newsSection: updates.newsSection,
   };
   values.content = render(await read(`src/pages/${page.key}.html`), values);
   const output =
@@ -158,6 +163,14 @@ for (const page of pages) {
       : path.join(dist, page.route, "index.html");
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, render(layout, values));
+  if (preview && page.key === "home") {
+    const exampleValues = { ...values, ...await renderUpdates(exampleUpdates(), root) };
+    exampleValues.title = "Owner-editable updates preview | The Grooming Stable";
+    exampleValues.content = render(await read("src/pages/home.html"), exampleValues);
+    const exampleDirectory = path.join(dist, "updates-preview");
+    await mkdir(exampleDirectory, { recursive: true });
+    await writeFile(path.join(exampleDirectory, "index.html"), render(layout, exampleValues));
+  }
 }
 await writeFile(path.join(dist, "sitemap.xml"), sitemap(site, pages));
 await writeFile(

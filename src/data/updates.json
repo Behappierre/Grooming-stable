@@ -1,0 +1,12 @@
+{
+  "announcement": {
+    "enabled": false,
+    "title": "",
+    "message": "",
+    "linkLabel": "",
+    "linkUrl": "",
+    "showFrom": "",
+    "expiresOn": ""
+  },
+  "items": []
+}

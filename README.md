@@ -4,7 +4,7 @@ A restrained website for a dog grooming salon in Sudbury Courtyard, near Ashbour
 
 The revised preview responds to Violette's feedback: lighter typography, understated wording, no moving strip, no promotional closing banner, and no lime/coral accents, stickers or rotating cards. A white-and-brown working Cocker Spaniel replaces the tan dog, on a soft neutral background.
 
-**No framework. No runtime dependencies. No database. No installation step.** Node.js 22+ builds readable HTML from a shared layout, page files and two content files.
+**No framework. No runtime dependencies. No database. No installation step.** Node.js 22+ builds readable HTML from a shared layout, page files and three content files.
 
 ## Run and check
 
@@ -23,9 +23,17 @@ npm run check
 
 ## Everyday edits
 
+The owner can manage **news, events and a salon announcement** through Pages CMS after the one-time account connection. Open **https://grooming-stable.co.uk/admin/** for the editor. See [OWNER-GUIDE.md](OWNER-GUIDE.md) for setup, everyday editing and date behaviour. The CMS edits `src/data/updates.json` using `.pages.yml`; saves trigger the existing Netlify build. No CMS credentials are stored in the site. Account connection and editor access must be completed separately.
+
+Announcements appear on the four public pages; news and events appear on the homepage. Both start empty/off. Unpublished drafts are excluded from public HTML. Enabled items are initially hidden and revealed by a small module only during their UK-date window, including expiry in open tabs. JavaScript is required for these optional sections; the rest of the website still works without it. Scheduling is a display control, not an embargo: enabled future entries are present in the HTML.
+
+Non-production builds include `/updates-preview/` with clearly labelled example content for checking the layout. That page is excluded from the sitemap, marked noindex, and never generated in production. It does not change the owner's content file.
+
 | Change                                                          | File                       |
 | --------------------------------------------------------------- | -------------------------- |
 | Phone, email, address, hours, domain and image paths            | `src/data/site.json`       |
+| News, events and the salon announcement (or use the editor)    | `src/data/updates.json`    |
+| Owner editor fields and upload location                       | `.pages.yml`              |
 | Prices, services, inclusions and the shared extras introduction | `src/data/services.json`   |
 | Page copy or sections                                           | `src/pages/`               |
 | Shared header and footer                                        | `src/layout.html`          |
@@ -90,3 +98,5 @@ Cormorant Garamond and Lato are served locally; their SIL Open Font Licences are
 ## Validation
 
 `npm run check` verifies generated pages, links/assets, one main heading per page, IDs, labels, image alternatives, form structure, canonical URLs, parseable structured data, sitemap contents and context-specific indexing rules. Both production and preview builds should pass. It does not claim Google Rich Results eligibility, a search ranking or live email delivery.
+
+`npm test` checks UK-date scheduling (including BST), draft exclusion, content escaping, unsafe links, date validation and rendering of an event with a photo.
