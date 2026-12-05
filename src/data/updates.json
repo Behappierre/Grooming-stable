@@ -1,8 +1,8 @@
 {
   "announcement": {
-    "enabled": false,
-    "title": "",
-    "message": "",
+    "enabled": true,
+    "title": "This is a test.",
+    "message": "We will open on the 1st of February.",
     "linkLabel": "",
     "linkUrl": "",
     "showFrom": "",
