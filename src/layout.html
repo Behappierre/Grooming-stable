@@ -10,6 +10,7 @@
     <link rel="icon" href="{{site.images.logo}}" type="image/webp" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <script src="/assets/site.js" defer></script>
+    <script src="/assets/updates.js" type="module"></script>
   </head>
   <body class="page-{{pageKey}}">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +36,7 @@
         </nav>
       </div>
     </header>
-    <main id="main" tabindex="-1">{{content}}</main>
+    <main id="main" tabindex="-1">{{announcement}}{{content}}</main>
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">

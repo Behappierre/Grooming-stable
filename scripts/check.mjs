@@ -20,7 +20,8 @@ async function filesIn(directory) {
 }
 const files = await filesIn(root);
 const pages = files.filter((file) => file.endsWith(".html"));
-assert.equal(pages.length, 6, "Build the site first: expected six HTML pages");
+assert.equal(pages.length, process.env.CONTEXT === "production" ? 6 : 7,
+  "Build the site first: expected six pages plus the non-production updates preview");
 let checkedLinks = 0;
 for (const page of pages) {
   const html = await readFile(page, "utf8");
@@ -125,9 +126,18 @@ assert.equal(
   "Sitemap should include the four public pages",
 );
 assert(
-  !sitemap.includes("thank-you") && !sitemap.includes("404"),
+  !sitemap.includes("thank-you") && !sitemap.includes("404") && !sitemap.includes("updates-preview"),
   "Utility pages must stay out of the sitemap",
 );
+const home = await readFile(path.join(root, "index.html"), "utf8");
+assert(!home.includes("Preview only — example announcement"), "Examples must never enter the homepage");
+if (process.env.CONTEXT === "production") {
+  assert(!pages.some((page) => page.includes("updates-preview")), "Do not publish the example page to production");
+} else {
+  const examples = await readFile(path.join(root, "updates-preview/index.html"), "utf8");
+  assert.match(examples, /data-news-section hidden/);
+  assert(!examples.includes("Unpublished example"), "Unpublished content must not reach the HTML");
+}
 const robots = await readFile(path.join(root, "robots.txt"), "utf8");
 assert.match(
   robots,

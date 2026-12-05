@@ -1,0 +1,124 @@
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, gif, avif]
+  rename: safe
+
+content:
+  - name: updates
+    label: News, events & announcements
+    type: file
+    path: src/data/updates.json
+    operations: false
+    fields:
+      - name: announcement
+        label: Salon announcement
+        type: object
+        fields:
+          - name: enabled
+            label: Show announcement
+            type: boolean
+            default: false
+            description: Turn on when the message is ready, then save. Shown on Home, Services, About and Contact.
+          - name: title
+            label: Heading (optional)
+            type: string
+          - name: message
+            label: Message
+            type: text
+            description: Required when showing the announcement. Write plain text; use a blank line for a new paragraph.
+          - name: linkLabel
+            label: Link text (optional)
+            type: string
+          - name: linkUrl
+            label: Link address (optional)
+            type: string
+            description: Use https:// for another website, or /contact/ for the enquiry page. Add link text too.
+          - name: showFrom
+            label: Display from (optional)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: Leave empty to display after saving. Dates use UK time.
+          - name: expiresOn
+            label: Last display date (optional)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: Stays visible through this date, then hides automatically. Leave empty for no expiry.
+      - name: items
+        label: News & events
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: type
+            label: Type
+            type: select
+            default: news
+            required: true
+            options:
+              values:
+                - value: news
+                  label: News
+                - value: event
+                  label: Event
+          - name: enabled
+            label: Publish this item
+            type: boolean
+            default: false
+            description: Turn on when ready, then save. Turn off to remove it from the website.
+          - name: message
+            label: Message
+            type: text
+            required: true
+            description: Write plain text; use a blank line for a new paragraph.
+          - name: eventDate
+            label: Event date (events only)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: Required for an Event. With no last display date, the event hides after its event date.
+          - name: image
+            label: Photo (optional)
+            type: image
+          - name: imageAlt
+            label: Photo description
+            type: string
+            description: Required if you add a photo. Describe what it shows for visitors using screen readers.
+          - name: linkLabel
+            label: Link text (optional)
+            type: string
+          - name: linkUrl
+            label: Link address (optional)
+            type: string
+            description: Use https:// for another website, or /contact/ for enquiries. Add link text too.
+          - name: showFrom
+            label: Display from (optional)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: Leave empty to display after saving. Dates use UK time.
+          - name: expiresOn
+            label: Last display date (optional)
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+            description: Stays visible through this date, then hides. Overrides the automatic event-date expiry.
+          - name: order
+            label: Display order
+            type: number
+            default: 0
+            description: Lower numbers appear first. Items with the same number keep their list order.
+
+settings:
+  content:
+    merge: true
