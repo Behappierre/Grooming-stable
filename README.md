@@ -4,7 +4,7 @@ A restrained website for a dog grooming salon in Sudbury Courtyard, near Ashbour
 
 The revised preview responds to Violette's feedback: lighter typography, understated wording, no moving strip, no promotional closing banner, and no lime/coral accents, stickers or rotating cards. A white-and-brown working Cocker Spaniel replaces the tan dog, on a soft neutral background.
 
-**No framework. No runtime dependencies. No database. No installation step.** Node.js 22+ builds readable HTML from a shared layout, page files and two content files.
+**No framework. No runtime dependencies. No database. No installation step.** Node.js 22+ builds readable HTML from a shared layout, page files and three content files.
 
 ## Run and check
 
