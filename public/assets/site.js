@@ -36,6 +36,13 @@ if (toggle && nav) {
   );
 }
 
+const service = document.querySelector("#service");
+const requested = new URLSearchParams(location.search).get("service");
+if (service && !service.value && requested &&
+    Array.from(service.options).some((option) => option.value === requested)) {
+  service.value = requested;
+}
+
 if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
   document
     .querySelector('form[name="contact"]')
@@ -43,7 +50,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
       event.preventDefault();
       const status = event.currentTarget.querySelector(".form-status");
       status.textContent =
-        "This is a preview; your message has not been sent. Please use the phone number in the footer to discuss an appointment.";
+        "Local preview only. Your message has not been sent.";
       status.hidden = false;
       status.focus();
     });
