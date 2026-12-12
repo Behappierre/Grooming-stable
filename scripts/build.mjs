@@ -47,8 +47,34 @@ const icons = Object.fromEntries(
     `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${value}</svg>`,
   ]),
 );
-const groomCards = `<div class="groom-grid">${services.grooms.map((groom) => `<article class="groom-card"><p class="price">From £${escape(groom.price)}</p><h3>${escape(groom.name)}</h3><p>${escape(groom.description)}</p><ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul><a class="card-link" href="/contact/">Discuss this service</a></article>`).join("")}</div>`;
-const extraCards = `<div class="extras-grid">${services.extras.map((extra) => `<article class="extra-card">${icons[extra.icon]}<h3>${escape(extra.name)}</h3><p>${escape(extra.description)}</p></article>`).join("")}</div>`;
+function enquiryLink(service) {
+  return `<a class="card-link" href="/contact/?service=${encodeURIComponent(service.name)}#enquiry">Enquire about ${escape(service.name)}</a>`;
+}
+
+function groomCards(detailed) {
+  const cards = services.grooms.map((groom) => {
+    const inclusions = detailed
+      ? `<ul>${groom.includes.map((item) => `<li>${icons.check}<span>${escape(item)}</span></li>`).join("")}</ul>`
+      : "";
+    return `<article class="groom-card">
+      <h3>${escape(groom.name)}</h3>
+      <p class="price">From <strong>£${escape(groom.price)}</strong></p>
+      <p>${escape(groom.description)}</p>
+      ${inclusions}
+      ${enquiryLink(groom)}
+    </article>`;
+  });
+  return `<div class="groom-grid">${cards.join("")}</div>`;
+}
+
+const extraCards = `<div class="extras-grid">${services.extras.map((extra) =>
+  `<article class="extra-card">
+    ${icons[extra.icon]}
+    <h3>${escape(extra.name)}</h3>
+    <p>${escape(extra.description)}</p>
+    ${enquiryLink(extra)}
+  </article>`
+).join("")}</div>`;
 const imageAlts = {
   salon: "The Grooming Stable salon",
   booking: "A dog at The Grooming Stable",
@@ -144,7 +170,8 @@ for (const page of pages) {
     seoHead: seoHead(site, page, preview),
     price,
     year: new Date().getFullYear(),
-    groomCards,
+    groomCards: groomCards(page.key === "services"),
+    directions: `https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(site.address)}`,
     extraCards,
     extrasIntroduction: escape(services.extrasIntroduction),
     image: images,

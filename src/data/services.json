@@ -5,7 +5,7 @@
       "icon": "scissors",
       "name": "Full Groom",
       "price": 45,
-      "description": "Our most comprehensive service — a complete head-to-tail groom for dogs who deserve the full treatment.",
+      "description": "A bath and brush out, followed by a full cut with scissors or clippers.",
       "includes": [
         "Bath with natural shampoo & conditioner",
         "Blow dry & brush out",
@@ -20,7 +20,7 @@
       "icon": "sparkle",
       "name": "Bath & Tidy",
       "price": 40,
-      "description": "A thorough cleanse and professional dry, tidying up areas that need a bit of shaping.",
+      "description": "A bath, blow-dry and brush out with a light trim around the edges.",
       "includes": [
         "Bath with natural shampoo & conditioner and blow-dry",
         "Full brush out",
@@ -34,7 +34,7 @@
       "icon": "comb",
       "name": "Bath and Brush",
       "price": 35,
-      "description": "A quick freshen up to maintain coat health and keep pesky knots away.",
+      "description": "A bath and blow-dry with a thorough brush out to remove loose hair and tangles.",
       "includes": [
         "Full bath and blow-dry using a range of natural products",
         "Brush out to remove loose hair and tangles",
@@ -43,7 +43,7 @@
       ]
     }
   ],
-  "extrasIntroduction": "Available to add to any appointment at an additional fee or have as a standalone appointment. Our specialist services address specific needs with expert care.",
+  "extrasIntroduction": "Ask about these services on their own or alongside a groom for an additional fee.",
   "extras": [
     {
       "name": "Hand Stripping",

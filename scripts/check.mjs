@@ -130,6 +130,16 @@ assert(
   "Utility pages must stay out of the sitemap",
 );
 const home = await readFile(path.join(root, "index.html"), "utf8");
+const servicesPage = await readFile(path.join(root, "services/index.html"), "utf8");
+const { grooms, extras } = JSON.parse(
+  await readFile(new URL("../src/data/services.json", import.meta.url), "utf8"),
+);
+for (const { name } of [...grooms, ...extras]) {
+  const link = `href="/contact/?service=${encodeURIComponent(name)}#enquiry"`;
+  assert(servicesPage.includes(link), `Missing service enquiry for ${name}`);
+  assert.equal(home.includes(link), grooms.some((groom) => groom.name === name));
+}
+assert(contact.includes('id="enquiry"'), "Missing contact form destination");
 assert(!home.includes("Preview only — example announcement"), "Examples must never enter the homepage");
 if (process.env.CONTEXT === "production") {
   assert(!pages.some((page) => page.includes("updates-preview")), "Do not publish the example page to production");
